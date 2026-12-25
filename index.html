@@ -1145,6 +1145,10 @@
     9%, 88% { opacity: 1; transform: translateY(0) scale(1); text-shadow: 0 0 8px rgba(56, 189, 248, 0.3); }
     93%, 100% { opacity: 0; transform: translateY(0) scale(0.6); }
   }
+
+  /* Mode bersih untuk ditempel elemen asli Streamingin */
+  #chat-guide { display: none !important; }
+  #donor-list { display: none !important; }
 </style>
 </head>
 <body>
@@ -1548,18 +1552,14 @@
      KONFIGURASI MUDAH — Cukup ubah bagian di bawah ini saja!
      ===================================================================== */
   const CONFIG = {
-    channelName:    "NIGHTSHIFT",
+    channelName:    "Yiikoo",
     streamSubtitle: "Gaming • Push Rank • Santai",
     gameLabel:      "GAMEPLAY LIVE",
-    musicTitle:     "Midnight Drive",
-    musicArtist:    "Bass & Lo-Fi Session",
+    musicTitle:     "",
+    musicArtist:    "",
 
     // Daftar Top Donatur (urut #1, #2, #3)
-    topDonors: [
-      { name: "Belum Ada",   coins: 0, gift: "Jadilah MVP pertama" },
-      { name: "Slot Kosong", coins: 0, gift: "Siap diisi" },
-      { name: "Slot Kosong", coins: 0, gift: "Siap diisi" },
-    ],
+    topDonors: [],
 
     // Pesan running text di bawah Top Donatur
     tickerMessages: [
@@ -1572,7 +1572,7 @@
     //   false = siap live (area gameplay transparan, chat bersih)
     //   true  = tampilkan contoh gameplay & simulasi chat
     previewOnStart: false,
-    hideChatGuide:  false,
+    hideChatGuide:  true,
 
     // Efek partikel background
     enableParticles: true,
