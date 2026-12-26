@@ -851,78 +851,107 @@
     top: 1184px;
     width: 478px;
     height: 498px;
-    padding: 20px 20px 14px;
+    padding: 20px 22px 20px;
     display: flex;
     flex-direction: column;
-    animation: borderGlowPulse 4.6s ease-in-out infinite;
-    animation-delay: -2.2s;
+    animation: borderGlowPulse 4.2s ease-in-out infinite;
+    animation-delay: -1.8s;
   }
-  .chal-list {
-    margin-top: 12px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+  .promo-stage {
     flex: 1;
-    justify-content: space-between;
-  }
-  .chal-item {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: 12px;
-    padding: 7px 12px 7px 8px;
-    border-radius: 6px;
-    background: rgba(18, 26, 38, 0.72);
-    border: 1px solid rgba(56, 189, 248, 0.22);
-    border-left: 3px solid var(--cyan);
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 18px 14px;
+    gap: 18px;
   }
-  .chal-item.amber {
-    border-left-color: var(--amber);
-    border-color: rgba(245, 158, 11, 0.26);
+  .promo-tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--cyan-bright);
+    padding: 6px 16px;
+    border-radius: 4px;
+    border: 1px solid rgba(56, 189, 248, 0.45);
+    background: rgba(56, 189, 248, 0.12);
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.18);
+    animation: promoTagPulse 2.4s ease-in-out infinite;
   }
-  .chal-item.red {
-    border-left-color: var(--live-red);
-    border-color: rgba(239, 68, 68, 0.28);
-  }
-  .chal-img-box {
-    width: 44px;
-    height: 44px;
-    border-radius: 6px;
-    flex-shrink: 0;
-    border: 1.5px dashed rgba(148, 163, 184, 0.45);
-    background: rgba(8, 12, 18, 0.65);
+  .promo-text-wrap {
+    min-height: 150px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--font-mono);
-    font-size: 9px;
-    color: var(--text-muted);
-    letter-spacing: 0.04em;
+    width: 100%;
   }
-  .chal-text {
-    flex: 1;
-    min-width: 0;
-  }
-  .chal-name {
+  .promo-main {
     font-family: var(--font-display);
-    font-size: 18px;
+    font-size: 40px;
     font-weight: 700;
-    letter-spacing: 0.04em;
-    color: var(--text-main);
-    line-height: 1.1;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .chal-sub {
-    font-family: var(--font-mono);
-    font-size: 10px;
-    letter-spacing: 0.08em;
-    color: var(--cyan);
-    margin-top: 2px;
+    line-height: 1.22;
+    letter-spacing: 0.05em;
     text-transform: uppercase;
+    color: #ffffff;
+    text-align: center;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.7);
+    -webkit-font-smoothing: antialiased;
   }
-  .chal-item.amber .chal-sub { color: var(--amber-bright); }
-  .chal-item.red .chal-sub { color: #fca5a5; }
+  .promo-main .pword {
+    display: inline-block;
+    white-space: nowrap;
+    margin: 0 4px;
+  }
+  .promo-main .pch {
+    display: inline-block;
+    opacity: 0;
+    animation: promoPop 4.5s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+  }
+  .promo-sub {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber-bright);
+    opacity: 0.9;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  .promo-sub.fade {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  .promo-dots {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 6px;
+  }
+  .promo-dots span {
+    width: 28px;
+    height: 4px;
+    border-radius: 2px;
+    background: rgba(148, 163, 184, 0.25);
+    transition: background 0.35s ease, box-shadow 0.35s ease, width 0.35s ease;
+  }
+  .promo-dots span.active {
+    width: 46px;
+    background: var(--cyan);
+    box-shadow: 0 0 12px var(--cyan-glow);
+  }
+  @keyframes promoPop {
+    0%   { opacity: 0; transform: translateY(20px) scale(0.45) rotate(-5deg); }
+    8%   { opacity: 1; transform: translateY(-6px) scale(1.16) rotate(1deg); color: #bae6fd; text-shadow: 0 0 14px rgba(56, 189, 248, 0.75); }
+    14%, 84% { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); color: #ffffff; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65); }
+    92%, 100% { opacity: 0; transform: translateY(-10px) scale(0.8); }
+  }
+  @keyframes promoTagPulse {
+    0%, 100% { box-shadow: 0 0 12px rgba(56, 189, 248, 0.16); transform: scale(1); }
+    50%      { box-shadow: 0 0 24px rgba(56, 189, 248, 0.45); transform: scale(1.04); }
+  }
   .donors-header {
     display: flex;
     align-items: center;
@@ -1862,7 +1891,7 @@
       <div id="donor-ticker" class="donor-ticker">// Terima kasih buat support-nya malam ini</div>
     </div>
 
-    <!-- 7B. BOTTOM RIGHT — CHALLENGE LIST (Dengan kotak kosong untuk gambar gift) -->
+    <!-- 7B. BOTTOM RIGHT — INFO / PROMO POP-UP PANEL -->
     <div id="card-challenge" class="card">
       <div class="sheen"></div>
       <svg class="corner-tick tl" viewBox="0 0 18 18"><path d="M1,14 L1,1 L14,1" fill="none" stroke="#38bdf8" stroke-width="2.2"/></svg>
@@ -1875,55 +1904,22 @@
           <svg width="24" height="26" viewBox="0 0 24 26" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M13 1L3 14H11L10 25L21 11H13L13 1Z" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.2" stroke-linejoin="round"/>
           </svg>
-          <div class="donors-title" style="font-size:27px;">CHALLENGE</div>
+          <div class="donors-title" style="font-size:27px;">INFO LIVE</div>
         </div>
-        <div class="donors-pill" style="color:var(--cyan-bright);border-color:rgba(56,189,248,0.36);background:rgba(56,189,248,0.10);">LIVE RULES</div>
+        <div class="donors-pill" style="color:var(--cyan-bright);border-color:rgba(56,189,248,0.36);background:rgba(56,189,248,0.10);">OPEN</div>
       </div>
 
       <div class="tech-rule"><span class="tr-bar"></span><span class="tr-line"></span></div>
 
-      <div class="chal-list">
-        <div class="chal-item">
-          <div class="chal-img-box">IMG</div>
-          <div class="chal-text">
-            <div class="chal-name">Recall-Recall 5 Kali</div>
-            <div class="chal-sub">Gift Challenge</div>
-          </div>
+      <div class="promo-stage">
+        <div id="promo-tag" class="promo-tag">// MABAR</div>
+        <div class="promo-text-wrap">
+          <div id="promo-main" class="promo-main">MABAR GRATIS = FOLLOW</div>
         </div>
-        <div class="chal-item">
-          <div class="chal-img-box">IMG</div>
-          <div class="chal-text">
-            <div class="chal-name">Recall Sampai Base</div>
-            <div class="chal-sub">Gift Challenge</div>
-          </div>
-        </div>
-        <div class="chal-item amber">
-          <div class="chal-img-box">IMG</div>
-          <div class="chal-text">
-            <div class="chal-name">Buang Spell</div>
-            <div class="chal-sub">Gift Challenge</div>
-          </div>
-        </div>
-        <div class="chal-item amber">
-          <div class="chal-img-box">IMG</div>
-          <div class="chal-text">
-            <div class="chal-name">Jual Item</div>
-            <div class="chal-sub">Gift Challenge</div>
-          </div>
-        </div>
-        <div class="chal-item red">
-          <div class="chal-img-box">IMG</div>
-          <div class="chal-text">
-            <div class="chal-name">Hapus ML</div>
-            <div class="chal-sub">Extreme Gift</div>
-          </div>
-        </div>
-        <div class="chal-item">
-          <div class="chal-img-box">1K</div>
-          <div class="chal-text">
-            <div class="chal-name">1K Tap-Tap → Reload Game</div>
-            <div class="chal-sub">Req Hero Aneh: Link di Bio</div>
-          </div>
+        <div id="promo-sub" class="promo-sub">Gas join &amp; push rank bareng</div>
+        <div class="promo-dots">
+          <span id="pdot-0" class="active"></span>
+          <span id="pdot-1"></span>
         </div>
       </div>
     </div>
@@ -2279,8 +2275,69 @@
     setInterval(renderMessage, 6000);
   }
 
+
+  /* -------------------- POP-UP INFO KANAN (MABAR GRATIS / REQ HERO ANEH) -------------------- */
+  function startPromoPopup() {
+    const tagEl  = document.getElementById("promo-tag");
+    const mainEl = document.getElementById("promo-main");
+    const subEl  = document.getElementById("promo-sub");
+    const dot0   = document.getElementById("pdot-0");
+    const dot1   = document.getElementById("pdot-1");
+    if (!mainEl) return;
+
+    const slides = [
+      {
+        tag:  "// MABAR",
+        text: "MABAR GRATIS = FOLLOW",
+        sub:  "Gas join & push rank bareng"
+      },
+      {
+        tag:  "// REQUEST",
+        text: "REQ HERO ANEH DI BIO",
+        sub:  "Klik link di bio sekarang"
+      }
+    ];
+    let idx = 0;
+
+    function renderSlide() {
+      const s = slides[idx];
+      tagEl.textContent = s.tag;
+      subEl.classList.add("fade");
+      setTimeout(() => {
+        subEl.textContent = s.sub;
+        subEl.classList.remove("fade");
+      }, 220);
+
+      dot0.classList.toggle("active", idx === 0);
+      dot1.classList.toggle("active", idx === 1);
+
+      const words = s.text.trim().split(/\s+/);
+      mainEl.setAttribute("aria-label", s.text);
+      mainEl.textContent = "";
+      let cIdx = 0;
+      words.forEach((word, w) => {
+        const box = document.createElement("span");
+        box.className = "pword";
+        for (const ch of word) {
+          const sp = document.createElement("span");
+          sp.className = "pch";
+          sp.textContent = ch;
+          sp.style.animationDelay = `${cIdx++ * 0.055}s`;
+          box.appendChild(sp);
+        }
+        mainEl.append(box, w < words.length - 1 ? " " : "");
+      });
+
+      idx = (idx + 1) % slides.length;
+    }
+
+    renderSlide();
+    setInterval(renderSlide, 4600);
+  }
+
   /* -------------------- BOOT -------------------- */
   popLetters();
+  startPromoPopup();
   initConfig();
   startParticles();
 </script>
