@@ -90,10 +90,10 @@
   /* ---- PREVIEW-ONLY SIMULATED GAMEPLAY LAYER (toggle via [P]) ---- */
   #preview-gameplay {
     position: absolute;
-    left: 48px;
-    top: 616px;
-    width: 984px;
-    height: 554px;
+    left: 30px;
+    top: 670px;
+    width: 1020px;
+    height: 459px;
     clip-path: polygon(
       18px 0, calc(100% - 18px) 0,
       100% 18px, 100% calc(100% - 18px),
@@ -723,7 +723,7 @@
   #mid-divider {
     position: absolute;
     left: 48px;
-    top: 586px;
+    top: 618px;
     width: 984px;
     height: 20px;
     z-index: 6;
@@ -753,10 +753,10 @@
      ===================================================================== */
   #gameplay-bezel {
     position: absolute;
-    left: 34px;
-    top: 602px;
-    width: 1012px;
-    height: 582px;
+    left: 16px;
+    top: 656px;
+    width: 1048px;
+    height: 487px;
     z-index: 7;
     pointer-events: none;
   }
@@ -778,7 +778,7 @@
   #gameplay-tab {
     position: absolute;
     left: 50%;
-    top: 599px;
+    top: 653px;
     transform: translateX(-50%);
     z-index: 9;
     padding: 6px 28px;
@@ -803,7 +803,7 @@
   #gameplay-status-left {
     position: absolute;
     left: 56px;
-    top: 1180px;
+    top: 1138px;
     z-index: 8;
     display: inline-flex;
     align-items: center;
@@ -821,7 +821,7 @@
   #gameplay-status-right {
     position: absolute;
     right: 56px;
-    top: 1180px;
+    top: 1138px;
     z-index: 8;
     font-family: var(--font-mono);
     font-size: 11px;
@@ -839,9 +839,9 @@
      ===================================================================== */
   #card-donors {
     left: 48px;
-    top: 1222px;
+    top: 1184px;
     width: 984px;
-    height: 452px;
+    height: 498px;
     padding: 22px 24px 18px;
     display: flex;
     flex-direction: column;
@@ -1149,6 +1149,236 @@
   /* Mode bersih untuk ditempel elemen asli Streamingin */
   #chat-guide { display: none !important; }
   #donor-list { display: none !important; }
+
+  /* ---- EXTRA DYNAMIC ANIMATIONS (V5) ---- */
+  @keyframes borderGlowPulse {
+    0%, 100% {
+      border-color: rgba(56, 189, 248, 0.28);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(226, 232, 240, 0.08), 0 0 18px rgba(56, 189, 248, 0.06);
+    }
+    50% {
+      border-color: rgba(56, 189, 248, 0.62);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(186, 230, 253, 0.16), 0 0 28px rgba(56, 189, 248, 0.22);
+    }
+  }
+  @keyframes amberGlowPulse {
+    0%, 100% {
+      border-color: rgba(245, 158, 11, 0.28);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58), 0 0 14px rgba(245, 158, 11, 0.05);
+    }
+    50% {
+      border-color: rgba(245, 158, 11, 0.65);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58), 0 0 28px rgba(245, 158, 11, 0.22);
+    }
+  }
+  @keyframes neonTabPulse {
+    0%, 100% { filter: drop-shadow(0 0 4px rgba(56, 189, 248, 0.35)); }
+    50%      { filter: drop-shadow(0 0 14px rgba(56, 189, 248, 0.85)); }
+  }
+  @keyframes scanLineTop {
+    0%   { transform: translateY(0); opacity: 0; }
+    15%  { opacity: 0.22; }
+    85%  { opacity: 0.22; }
+    100% { transform: translateY(610px); opacity: 0; }
+  }
+  @keyframes scanLineBottom {
+    0%   { transform: translateY(1150px); opacity: 0; }
+    15%  { opacity: 0.20; }
+    85%  { opacity: 0.20; }
+    100% { transform: translateY(1880px); opacity: 0; }
+  }
+
+  #card-brand, #card-chat, #card-music {
+    animation: borderGlowPulse 4.5s ease-in-out infinite;
+  }
+  #card-chat { animation-delay: -1.5s; }
+  #card-music { animation-delay: -3.0s; }
+  #card-donors {
+    animation: amberGlowPulse 4.8s ease-in-out infinite;
+  }
+  #gameplay-tab {
+    animation: neonTabPulse 2.8s ease-in-out infinite;
+  }
+  .global-scanline {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1080px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), transparent);
+    z-index: 3;
+    pointer-events: none;
+    animation: scanLineTop 5.5s linear infinite;
+  }
+  .global-scanline.s2 {
+    background: linear-gradient(90deg, transparent, rgba(245, 158, 11, 0.45), transparent);
+    animation: scanLineBottom 6.8s linear infinite;
+    animation-delay: -2.5s;
+  }
+  /* Update top laser beam speed to feel more energetic */
+  .beam-stroke {
+    animation-duration: 5.2s !important;
+  }
+  .beam-stroke-2 {
+    animation-duration: 5.2s !important;
+    animation-delay: -2.6s !important;
+  }
+
+  /* ---- EXTRA EYE-CATCHING ANIMATIONS (V8) ---- */
+  @keyframes hudSweep {
+    0%   { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+  @keyframes radarSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes floatSoft {
+    0%, 100% { transform: translateY(0px); }
+    50%      { transform: translateY(-5px); }
+  }
+  @keyframes cornerPulse {
+    0%, 100% { opacity: 0.45; filter: drop-shadow(0 0 2px rgba(56, 189, 248, 0.2)); }
+    50%      { opacity: 1;    filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.9)); }
+  }
+  @keyframes badgeShimmer {
+    0%   { background-position: -150% 0; }
+    100% { background-position: 250% 0; }
+  }
+
+  /* Shimmering energy flow on GAMEPLAY LIVE tab */
+  #gameplay-tab {
+    background: linear-gradient(
+      110deg,
+      #0d131d 0%,
+      #1b283a 35%,
+      rgba(56, 189, 248, 0.35) 50%,
+      #1b283a 65%,
+      #0d131d 100%
+    );
+    background-size: 220% 100%;
+    animation: neonTabPulse 2.4s ease-in-out infinite, badgeShimmer 3.6s linear infinite;
+  }
+
+  /* Live glow & shimmer on YIIKOO channel name */
+  #channel-name {
+    background: linear-gradient(90deg, #e2e8f0 0%, #38bdf8 40%, #ffffff 55%, #bae6fd 75%, #e2e8f0 100%);
+    background-size: 220% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: hudSweep 5.5s linear infinite;
+  }
+
+  /* Corner ticks glow and breathe */
+  .corner-tick {
+    animation: cornerPulse 3.2s ease-in-out infinite;
+  }
+  .corner-tick.tr { animation-delay: -0.8s; }
+  .corner-tick.br { animation-delay: -1.6s; }
+  .corner-tick.bl { animation-delay: -2.4s; }
+
+  /* Subtle floating motion on the brand emblem & trophy shield */
+  .brand-emblem {
+    animation: floatSoft 3.4s ease-in-out infinite;
+  }
+  .donors-title-wrap svg {
+    animation: floatSoft 3.8s ease-in-out infinite;
+  }
+
+  /* Radar glow pulse on footer deck icons */
+  #footer-deck > svg:first-child {
+    filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.45));
+    animation: floatSoft 4s ease-in-out infinite;
+  }
+
+  /* Shimmering energy bar under mid-divider */
+  #mid-divider .md-line, #mid-divider .md-line.r {
+    background-size: 200% 100%;
+    animation: badgeShimmer 3.8s linear infinite;
+  }
+
+  /* Extra ambient floating radar rings behind cards (non-blocking) */
+  .hud-radar {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px dashed rgba(56, 189, 248, 0.22);
+    pointer-events: none;
+    z-index: 3;
+    animation: radarSpin 28s linear infinite;
+  }
+  .hud-radar.r1 {
+    width: 340px; height: 340px;
+    left: -90px; top: 40px;
+  }
+  .hud-radar.r2 {
+    width: 280px; height: 280px;
+    right: -70px; top: 1180px;
+    border-color: rgba(245, 158, 11, 0.22);
+    animation-direction: reverse;
+    animation-duration: 22s;
+  }
+
+  /* ---- CUTE LOOPING CYBER-CAT ON TOP OF LIVE CHAT (V9) ---- */
+  #chat-cat {
+    position: absolute;
+    left: 880px;
+    top: 22px;
+    width: 116px;
+    height: 92px;
+    z-index: 10;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.65)) drop-shadow(0 0 12px rgba(56, 189, 248, 0.35));
+    animation: catBreath 3.2s ease-in-out infinite;
+    transform-origin: bottom center;
+  }
+  @keyframes catBreath {
+    0%, 100% { transform: scaleY(1) translateY(0); }
+    50%      { transform: scaleY(1.035) translateY(-1px); }
+  }
+  @keyframes tailWag {
+    0%, 100% { transform: rotate(-10deg); }
+    50%      { transform: rotate(16deg); }
+  }
+  @keyframes eyeBlink {
+    0%, 46%, 50%, 96%, 100% { transform: scaleY(1); }
+    48%, 98%                { transform: scaleY(0.1); }
+  }
+  @keyframes earTwitch {
+    0%, 82%, 88%, 100% { transform: rotate(0deg); }
+    85%                { transform: rotate(-8deg); }
+  }
+  @keyframes zzzFloat {
+    0%   { opacity: 0; transform: translate(0, 6px) scale(0.7); }
+    25%  { opacity: 0.9; }
+    80%  { opacity: 0.7; }
+    100% { opacity: 0; transform: translate(10px, -18px) scale(1.1); }
+  }
+  .cat-tail {
+    transform-origin: 86px 76px;
+    animation: tailWag 2.6s ease-in-out infinite;
+  }
+  .cat-eye {
+    transform-box: fill-box;
+    transform-origin: center center;
+    animation: eyeBlink 4.8s ease-in-out infinite;
+  }
+  .cat-ear-l {
+    transform-origin: 36px 32px;
+    animation: earTwitch 5.2s ease-in-out infinite;
+  }
+  .cat-zzz {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    fill: #bae6fd;
+    font-size: 13px;
+    animation: zzzFloat 3.4s ease-in-out infinite;
+  }
+  .cat-zzz.z2 {
+    animation-delay: -1.7s;
+    font-size: 10px;
+    fill: #38bdf8;
+  }
 </style>
 </head>
 <body>
@@ -1161,7 +1391,7 @@
       <div class="preview-grid"></div>
       <div class="preview-scan"></div>
       <div class="preview-badge">
-        <div class="pv-kicker">PREVIEW SLOT // 16:9</div>
+        <div class="pv-kicker">PREVIEW SLOT // 20:9</div>
         <div class="pv-title">Area Gameplay Transparan</div>
         <div class="pv-sub">Taruh Game Capture di layer bawah overlay ini</div>
       </div>
@@ -1209,7 +1439,7 @@
           <rect x="0" y="0" width="1080" height="1920" fill="#ffffff" />
           <!-- Chamfered 16:9 Gameplay Cutout (x:48, y:616, w:984, h:554, c:18) -->
           <path fill="#000000"
-                d="M 66 616 L 1014 616 L 1032 634 L 1032 1152 L 1014 1170 L 66 1170 L 48 1152 L 48 634 Z" />
+                d="M 46 670 L 1034 670 L 1050 686 L 1050 1113 L 1034 1129 L 46 1129 L 30 1113 L 30 686 Z" />
         </mask>
       </defs>
 
@@ -1239,6 +1469,11 @@
       <div class="orb orb-3"></div>
       <div class="orb orb-4"></div>
     </div>
+
+    <div class="global-scanline"></div>
+    <div class="global-scanline s2"></div>
+    <div class="hud-radar r1"></div>
+    <div class="hud-radar r2"></div>
 
     <!-- 3. ANIMATED CANVAS: MICRO SPARKS & TITANIUM DUST -->
     <canvas id="fx-canvas" width="1080" height="1920"></canvas>
@@ -1386,6 +1621,42 @@
       </div>
     </div>
 
+    <!-- CUTE LOOPING CYBER-CAT SITTING ON TOP OF LIVE CHAT -->
+    <svg id="chat-cat" viewBox="0 0 116 92" xmlns="http://www.w3.org/2000/svg">
+      <!-- Floating Zzz -->
+      <text class="cat-zzz" x="88" y="28">z</text>
+      <text class="cat-zzz z2" x="98" y="18">z</text>
+      <!-- Wagging Tail -->
+      <path class="cat-tail" d="M 86 76 C 102 72, 108 58, 98 48" fill="none" stroke="#1e293b" stroke-width="8" stroke-linecap="round"/>
+      <path class="cat-tail" d="M 86 76 C 102 72, 108 58, 98 48" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round"/>
+      <!-- Body (loaf sitting on top edge) -->
+      <path d="M 22 82 C 20 56, 36 44, 58 44 C 80 44, 92 56, 90 82 Z" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+      <!-- Cute Head -->
+      <ellipse cx="52" cy="40" rx="22" ry="18" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+      <!-- Left Ear (twitching) -->
+      <g class="cat-ear-l">
+        <polygon points="34,28 28,10 44,24" fill="#0f172a" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="35,26 31,15 41,24" fill="#38bdf8" opacity="0.45"/>
+      </g>
+      <!-- Right Ear -->
+      <g>
+        <polygon points="62,24 76,10 70,28" fill="#0f172a" stroke="#38bdf8" stroke-width="2" stroke-linejoin="round"/>
+        <polygon points="63,24 73,15 69,26" fill="#38bdf8" opacity="0.45"/>
+      </g>
+      <!-- Cyber Collar + Amber Bell -->
+      <path d="M 35 53 Q 52 59 69 53" fill="none" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="52" cy="57" r="3.8" fill="#fde68a" stroke="#b45309" stroke-width="1"/>
+      <!-- Blinking Eyes -->
+      <ellipse class="cat-eye" cx="44" cy="39" rx="3.4" ry="4" fill="#bae6fd"/>
+      <ellipse class="cat-eye" cx="60" cy="39" rx="3.4" ry="4" fill="#bae6fd"/>
+      <!-- Tiny Nose & Mouth -->
+      <polygon points="50,43 54,43 52,45.5" fill="#f59e0b"/>
+      <path d="M 48 47 Q 50 49 52 47 Q 54 49 56 47" fill="none" stroke="#cbd5e1" stroke-width="1.3" stroke-linecap="round"/>
+      <!-- Front Paws resting on the Live Chat edge -->
+      <ellipse cx="38" cy="82" rx="7" ry="4.5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+      <ellipse cx="62" cy="82" rx="7" ry="4.5" fill="#1e293b" stroke="#38bdf8" stroke-width="1.6"/>
+    </svg>
+
     <!-- 5C. TOP RIGHT — LIVE CHAT PANEL -->
     <div id="card-chat" class="card">
       <div class="sheen"></div>
@@ -1423,46 +1694,46 @@
     <!-- MID DIVIDER FLOURISH -->
     <div id="mid-divider">
       <div class="md-line"></div>
-      <div class="md-tag">// MAIN FEED • 16:9</div>
+      <div class="md-tag">// MAIN FEED • 20:9</div>
       <div class="md-line r"></div>
     </div>
 
-    <!-- 6. CENTER GAMEPLAY BEZEL (Hollow chamfered 16:9 window at x:48, y:616, w:984, h:554) -->
-    <svg id="gameplay-bezel" viewBox="0 0 1012 582" width="1012" height="582" xmlns="http://www.w3.org/2000/svg">
+    <!-- 6. CENTER GAMEPLAY BEZEL (Hollow chamfered 20:9 window at x:30, y:670, w:1020, h:459) -->
+    <svg id="gameplay-bezel" viewBox="0 0 1048 487" width="1048" height="487" xmlns="http://www.w3.org/2000/svg">
       <!-- Subtle outer ambient stroke -->
-      <path d="M 28 8 L 984 8 L 1004 28 L 1004 554 L 984 574 L 28 574 L 8 554 L 8 28 Z"
+      <path d="M 28 8 L 1020 8 L 1040 28 L 1040 459 L 1020 479 L 28 479 L 8 459 L 8 28 Z"
             fill="none" stroke="#38bdf8" stroke-opacity="0.14" stroke-width="10" />
       <!-- Outer hairline perimeter -->
-      <path d="M 28 8 L 984 8 L 1004 28 L 1004 554 L 984 574 L 28 574 L 8 554 L 8 28 Z"
+      <path d="M 28 8 L 1020 8 L 1040 28 L 1040 459 L 1020 479 L 28 479 L 8 459 L 8 28 Z"
             fill="none" stroke="#94a3b8" stroke-opacity="0.34" stroke-width="1.2" />
-      <!-- Exact inner cutout bezel hugging (14,14 -> 998,568 with c=18) -->
-      <path d="M 32 14 L 980 14 L 998 32 L 998 550 L 980 568 L 32 568 L 14 550 L 14 32 Z"
+      <!-- Exact inner cutout bezel hugging (14,14 -> 1034,473 with c=16) -->
+      <path d="M 30 14 L 1018 14 L 1034 30 L 1034 457 L 1018 473 L 30 473 L 14 457 L 14 30 Z"
             fill="none" stroke="#38bdf8" stroke-opacity="0.62" stroke-width="2" />
       <!-- Dual seamless animated laser beams -->
       <path class="beam-stroke" pathLength="1000"
-            d="M 32 14 L 980 14 L 998 32 L 998 550 L 980 568 L 32 568 L 14 550 L 14 32 Z"
+            d="M 30 14 L 1018 14 L 1034 30 L 1034 457 L 1018 473 L 30 473 L 14 457 L 14 30 Z"
             fill="none" stroke="#bae6fd" stroke-width="3.2" stroke-linecap="square"/>
       <path class="beam-stroke-2" pathLength="1000"
-            d="M 32 14 L 980 14 L 998 32 L 998 550 L 980 568 L 32 568 L 14 550 L 14 32 Z"
+            d="M 30 14 L 1018 14 L 1034 30 L 1034 457 L 1018 473 L 30 473 L 14 457 L 14 30 Z"
             fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-linecap="square"/>
 
       <!-- 4 Reinforced Armored Corner Brackets -->
       <g fill="none" stroke="#38bdf8" stroke-width="3.4" stroke-linecap="square">
         <!-- Top-Left -->
-        <path d="M 8 76 L 8 28 L 28 8 L 76 8"/>
+        <path d="M 8 72 L 8 28 L 28 8 L 72 8"/>
         <!-- Top-Right -->
-        <path d="M 1004 76 L 1004 28 L 984 8 L 936 8"/>
+        <path d="M 1040 72 L 1040 28 L 1020 8 L 976 8"/>
         <!-- Bottom-Left -->
-        <path d="M 8 506 L 8 554 L 28 574 L 76 574"/>
+        <path d="M 8 415 L 8 459 L 28 479 L 72 479"/>
         <!-- Bottom-Right -->
-        <path d="M 1004 506 L 1004 554 L 984 574 L 936 574"/>
+        <path d="M 1040 415 L 1040 459 L 1020 479 L 976 479"/>
       </g>
       <!-- Tiny white-cyan accent ticks inside brackets -->
       <g stroke="#bae6fd" stroke-width="1.6">
         <line x1="20" y1="20" x2="32" y2="20"/>
-        <line x1="992" y1="20" x2="980" y2="20"/>
-        <line x1="20" y1="562" x2="32" y2="562"/>
-        <line x1="992" y1="562" x2="980" y2="562"/>
+        <line x1="1028" y1="20" x2="1016" y2="20"/>
+        <line x1="20" y1="467" x2="32" y2="467"/>
+        <line x1="1028" y1="467" x2="1016" y2="467"/>
       </g>
     </svg>
 
@@ -1576,8 +1847,8 @@
 
     // Efek partikel background
     enableParticles: true,
-    sparkCount:      36,
-    streakCount:     10,
+    sparkCount:      60,
+    streakCount:     18,
   };
 
   /* -------------------- 1. APPLY CONFIG -------------------- */
@@ -1762,14 +2033,14 @@
     }));
 
     function drawChamferedGameplayHole(c) {
-      c.moveTo(66, 616);
-      c.lineTo(1014, 616);
-      c.lineTo(1032, 634);
-      c.lineTo(1032, 1152);
-      c.lineTo(1014, 1170);
-      c.lineTo(66, 1170);
-      c.lineTo(48, 1152);
-      c.lineTo(48, 634);
+      c.moveTo(46, 670);
+      c.lineTo(1034, 670);
+      c.lineTo(1050, 686);
+      c.lineTo(1050, 1113);
+      c.lineTo(1034, 1129);
+      c.lineTo(46, 1129);
+      c.lineTo(30, 1113);
+      c.lineTo(30, 686);
       c.closePath();
     }
 
