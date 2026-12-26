@@ -840,12 +840,89 @@
   #card-donors {
     left: 48px;
     top: 1184px;
-    width: 984px;
+    width: 478px;
     height: 498px;
-    padding: 22px 24px 18px;
+    padding: 20px 20px 16px;
     display: flex;
     flex-direction: column;
   }
+  #card-challenge {
+    left: 554px;
+    top: 1184px;
+    width: 478px;
+    height: 498px;
+    padding: 20px 20px 14px;
+    display: flex;
+    flex-direction: column;
+    animation: borderGlowPulse 4.6s ease-in-out infinite;
+    animation-delay: -2.2s;
+  }
+  .chal-list {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+    justify-content: space-between;
+  }
+  .chal-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 7px 12px 7px 8px;
+    border-radius: 6px;
+    background: rgba(18, 26, 38, 0.72);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    border-left: 3px solid var(--cyan);
+  }
+  .chal-item.amber {
+    border-left-color: var(--amber);
+    border-color: rgba(245, 158, 11, 0.26);
+  }
+  .chal-item.red {
+    border-left-color: var(--live-red);
+    border-color: rgba(239, 68, 68, 0.28);
+  }
+  .chal-img-box {
+    width: 44px;
+    height: 44px;
+    border-radius: 6px;
+    flex-shrink: 0;
+    border: 1.5px dashed rgba(148, 163, 184, 0.45);
+    background: rgba(8, 12, 18, 0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 9px;
+    color: var(--text-muted);
+    letter-spacing: 0.04em;
+  }
+  .chal-text {
+    flex: 1;
+    min-width: 0;
+  }
+  .chal-name {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: var(--text-main);
+    line-height: 1.1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .chal-sub {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--cyan);
+    margin-top: 2px;
+    text-transform: uppercase;
+  }
+  .chal-item.amber .chal-sub { color: var(--amber-bright); }
+  .chal-item.red .chal-sub { color: #fca5a5; }
   .donors-header {
     display: flex;
     align-items: center;
@@ -1773,7 +1850,7 @@
             <path d="M13 2L24 6V14C24 20.5 19.2 24.8 13 26.5C6.8 24.8 2 20.5 2 14V6L13 2Z" fill="url(#shield-gold)" stroke="#fef9c3" stroke-width="1.2"/>
             <path d="M13 8L15 12.5L19.5 13L16 16.2L17 20.5L13 18.2L9 20.5L10 16.2L6.5 13L11 12.5L13 8Z" fill="#1c1205"/>
           </svg>
-          <div class="donors-title">TOP DONATUR</div>
+          <div class="donors-title">TOP SUPPORT</div>
         </div>
         <div class="donors-pill">MVP RANK</div>
       </div>
@@ -1783,6 +1860,72 @@
       <div id="donor-list" class="donor-list"></div>
 
       <div id="donor-ticker" class="donor-ticker">// Terima kasih buat support-nya malam ini</div>
+    </div>
+
+    <!-- 7B. BOTTOM RIGHT — CHALLENGE LIST (Dengan kotak kosong untuk gambar gift) -->
+    <div id="card-challenge" class="card">
+      <div class="sheen"></div>
+      <svg class="corner-tick tl" viewBox="0 0 18 18"><path d="M1,14 L1,1 L14,1" fill="none" stroke="#38bdf8" stroke-width="2.2"/></svg>
+      <svg class="corner-tick tr" viewBox="0 0 18 18"><path d="M1,14 L1,1 L14,1" fill="none" stroke="#f59e0b" stroke-width="2"/></svg>
+      <svg class="corner-tick bl" viewBox="0 0 18 18"><path d="M1,14 L1,1 L14,1" fill="none" stroke="#94a3b8" stroke-width="1.6"/></svg>
+      <svg class="corner-tick br" viewBox="0 0 18 18"><path d="M1,14 L1,1 L14,1" fill="none" stroke="#94a3b8" stroke-width="1.6"/></svg>
+
+      <div class="donors-header" style="margin-bottom:10px;">
+        <div class="donors-title-wrap">
+          <svg width="24" height="26" viewBox="0 0 24 26" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M13 1L3 14H11L10 25L21 11H13L13 1Z" fill="#38bdf8" stroke="#bae6fd" stroke-width="1.2" stroke-linejoin="round"/>
+          </svg>
+          <div class="donors-title" style="font-size:27px;">CHALLENGE</div>
+        </div>
+        <div class="donors-pill" style="color:var(--cyan-bright);border-color:rgba(56,189,248,0.36);background:rgba(56,189,248,0.10);">LIVE RULES</div>
+      </div>
+
+      <div class="tech-rule"><span class="tr-bar"></span><span class="tr-line"></span></div>
+
+      <div class="chal-list">
+        <div class="chal-item">
+          <div class="chal-img-box">IMG</div>
+          <div class="chal-text">
+            <div class="chal-name">Recall-Recall 5 Kali</div>
+            <div class="chal-sub">Gift Challenge</div>
+          </div>
+        </div>
+        <div class="chal-item">
+          <div class="chal-img-box">IMG</div>
+          <div class="chal-text">
+            <div class="chal-name">Recall Sampai Base</div>
+            <div class="chal-sub">Gift Challenge</div>
+          </div>
+        </div>
+        <div class="chal-item amber">
+          <div class="chal-img-box">IMG</div>
+          <div class="chal-text">
+            <div class="chal-name">Buang Spell</div>
+            <div class="chal-sub">Gift Challenge</div>
+          </div>
+        </div>
+        <div class="chal-item amber">
+          <div class="chal-img-box">IMG</div>
+          <div class="chal-text">
+            <div class="chal-name">Jual Item</div>
+            <div class="chal-sub">Gift Challenge</div>
+          </div>
+        </div>
+        <div class="chal-item red">
+          <div class="chal-img-box">IMG</div>
+          <div class="chal-text">
+            <div class="chal-name">Hapus ML</div>
+            <div class="chal-sub">Extreme Gift</div>
+          </div>
+        </div>
+        <div class="chal-item">
+          <div class="chal-img-box">1K</div>
+          <div class="chal-text">
+            <div class="chal-name">1K Tap-Tap → Reload Game</div>
+            <div class="chal-sub">Req Hero Aneh: Link di Bio</div>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- 8. STUDIO DESK FOOTER BAR -->
@@ -2104,7 +2247,8 @@
     const el = document.querySelector(".fc-main");
     const messages = [
       "Selamat Datang & Selamat Menikmati Stream",
-      "Link Donate Ada di Bio",
+      "Req Hero Aneh? Link di Bio",
+      "1K Tap-Tap • Reload Game",
       "Mabar Gratis • Follow & Tap-Tap",
       "Request Lagu: !play • Skip Lagu: !next"
     ];
