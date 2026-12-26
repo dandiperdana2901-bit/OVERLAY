@@ -1056,7 +1056,7 @@
   .fc-main .word { display: inline-block; white-space: nowrap; }
   .fc-main .ch {
     display: inline-block;
-    animation: letterPop 6s ease-out infinite both;
+    animation: letterPop 6s ease-out both;
   }
   .footer-copy .fc-sub {
     margin-top: 6px;
@@ -1828,25 +1828,40 @@
     requestAnimationFrame(frame);
   }
 
-  /* -------------------- TEKS POP-UP HURUF PER HURUF -------------------- */
+  /* -------------------- TEKS POP-UP HURUF PER HURUF (GANTI-GANTIAN) -------------------- */
   function popLetters() {
     const el = document.querySelector(".fc-main");
-    const words = el.textContent.trim().split(/\s+/);
-    el.setAttribute("aria-label", words.join(" "));
-    el.textContent = "";
-    let i = 0;
-    words.forEach((word, w) => {
-      const box = document.createElement("span");
-      box.className = "word";
-      for (const c of word) {
-        const ch = document.createElement("span");
-        ch.className = "ch";
-        ch.textContent = c;
-        ch.style.animationDelay = `${i++ * 0.07}s`;   // jeda antar huruf
-        box.appendChild(ch);
-      }
-      el.append(box, w < words.length - 1 ? " " : "");
-    });
+    const messages = [
+      "Selamat Datang & Selamat Menikmati Stream",
+      "Link Donate Ada di Bio",
+      "Mabar Gratis • Follow & Tap-Tap",
+      "Request Lagu: !play • Skip Lagu: !next"
+    ];
+    let msgIdx = 0;
+
+    function renderMessage() {
+      const text = messages[msgIdx];
+      const words = text.trim().split(/\s+/);
+      el.setAttribute("aria-label", words.join(" "));
+      el.textContent = "";
+      let i = 0;
+      words.forEach((word, w) => {
+        const box = document.createElement("span");
+        box.className = "word";
+        for (const c of word) {
+          const ch = document.createElement("span");
+          ch.className = "ch";
+          ch.textContent = c;
+          ch.style.animationDelay = `${i++ * 0.06}s`;   // jeda antar huruf
+          box.appendChild(ch);
+        }
+        el.append(box, w < words.length - 1 ? " " : "");
+      });
+      msgIdx = (msgIdx + 1) % messages.length;
+    }
+
+    renderMessage();
+    setInterval(renderMessage, 6000);
   }
 
   /* -------------------- BOOT -------------------- */
