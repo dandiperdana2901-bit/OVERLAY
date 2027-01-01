@@ -1,5 +1,7 @@
 <!doctype html><meta charset=utf-8>
 <meta name=viewport content="width=device-width,initial-scale=1">
+<script>const _s=new URLSearchParams(location.search).get('s')||'';
+const SUMBER=/^https:\/\/[a-z0-9-]+\.trycloudflare\.com\/?$/.test(_s)?_s.replace(/\/$/,''):'http://127.0.0.1:8000';</script>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800&display=swap');
 body{margin:0;background:transparent;font-family:Montserrat,sans-serif;color:#fff}
@@ -68,7 +70,7 @@ function ganti(t){if(kini==t[3])return;kini=t[3];
 $('l').innerHTML=asli;$('l').className='';$('l').style.setProperty('--c',t[4]);const c=$('l').querySelectorAll('stop');
 c[0].setAttribute('stop-color',t[4]);c[2].setAttribute('stop-color',t[5]);
 const g=new Image;g.onload=()=>{if(kini==t[3]){$('l').replaceChildren(g);$('l').style.setProperty('--m',`url(${g.src})`);$('l').className='ada'}};g.src='lencana_'+t[3]+'.png'}
-async function u(){try{const s=await(await fetch('http://127.0.0.1:8000/state')).json();
+async function u(){try{const s=await(await fetch(SUMBER+'/state')).json();
 if(lama!==undefined&&s.bintang!=lama){$('b').className=s.bintang>lama?'naik':'turun';
 setTimeout(()=>$('b').className='',1500)}lama=s.bintang;
 const t=s.nama?[0,s.nama,s.batas,s.ikon,'#fff3a8','#8a3cff']:T.find(a=>s.bintang>=a[0]);ganti(t);$('n').textContent=t[1];
@@ -85,7 +87,7 @@ u();setInterval(u,1000)</script>
 <div id=d><img id=di width=160 height=180><div id=dn></div><div id=ds></div><div id=dw></div></div>
 <script>
 const G=[[870, 220, 175, 123, 346, 62, 116, 176], [870, 220, 175, 128, 345, 71, 127, 176], [870, 218, 175, 118, 338, 69, 120, 172], [870, 218, 190, 123, 347, 80, 127, 175], [870, 212, 175, 112, 338, 67, 116, 163], [870, 212, 190, 115, 353, 60, 110, 163], [870, 206, 180, 113, 338, 60, 108, 157], [870, 206, 190, 113, 353, 62, 109, 156]];
-async function v8(){try{const s=await(await fetch('http://127.0.0.1:8000/state')).json(),d=$('d'),n=s.desain||0;
+async function v8(){try{const s=await(await fetch(SUMBER+'/state')).json(),d=$('d'),n=s.desain||0;
 $('k').style.display=n?'none':'';d.style.display=n?'block':'none';if(!n)return;
 const [w,h,bx,by,tx,ty,sy,wy]=G[n-1],f=$('st');if(f&&d.parentNode!=f)f.append(d);
 d.style.width=w+'px';d.style.height=h+'px';d.style.background=`url(desain_${n}.png)`;
@@ -135,4 +137,4 @@ requestAnimationFrame(gambar)})();
 </script>
 
 <div id=cek style="position:fixed;left:8px;bottom:2px;font:11px sans-serif;color:#fff;background:#c00;padding:2px 6px;display:none">Belum tersambung ke Termux (ml)</div>
-<script>setInterval(async()=>{let ok=0;try{ok=(await fetch('http://127.0.0.1:8000/state')).ok}catch(e){}document.getElementById('cek').style.display=ok?'none':'block'},2000)</script>
+<script>setInterval(async()=>{let ok=0;try{ok=(await fetch(SUMBER+'/state')).ok}catch(e){}document.getElementById('cek').style.display=ok?'none':'block'},2000)</script>
