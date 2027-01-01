@@ -2,7 +2,7 @@
 <meta name=viewport content="width=device-width,initial-scale=1">
 <script>
 // angka dikirim Termux (kirim.py) lewat ntfy.sh
-const TOPIK='ovrank-1141c35c4f09fc2d';let DATA=null;
+const _t=new URLSearchParams(location.search).get('t')||'';const TOPIK=/^ovrank-[0-9a-f]{16}$/.test(_t)?_t:'ovrank-1141c35c4f09fc2d';let DATA=null;
 new EventSource('https://ntfy.sh/'+TOPIK+'/sse?since=12h').onmessage=e=>{try{const d=JSON.parse(JSON.parse(e.data).message);if(d&&'bintang'in d)DATA=d}catch(x){}};
 const ambil=async()=>{if(!DATA)throw 0;return{ok:true,json:async()=>DATA}};
 </script>
